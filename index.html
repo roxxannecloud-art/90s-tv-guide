@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90s Silent Horror TV Guide</title>
+    <style>
+        /* Retro 90s CRT & Color Styling */
+        body {
+            background-color: #0000aa;
+            color: #ffff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0;
+            padding: 10px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Top Half: Live Preview and Header Info */
+        .top-deck {
+            display: flex;
+            height: 45vh;
+            border-bottom: 6px solid #ffffff;
+            background-color: #000;
+            margin-bottom: 10px;
+        }
+
+        .system-info {
+            width: 40%;
+            background-color: #0000aa;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 4px solid #ffffff;
+        }
+
+        .system-info h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .clock {
+            color: #00ff00;
+            font-size: 20px;
+        }
+
+        /* The Animated Preview Window */
+        .preview-window {
+            width: 60%;
+            background: #222;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-window video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Bottom Half: The TV Guide Grid */
+        .guide-grid {
+            height: 45vh;
+            overflow-y: auto;
+            border: 4px solid #ffffff;
+            background: #0000aa;
+        }
+
+        .grid-header {
+            display: flex;
+            background-color: #ffffff;
+            color: #0000aa;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 5px 0;
+        }
+
+        .channel-col { width: 20%; padding-left: 10px; }
+        .time-col { width: 40%; border-left: 2px solid #0000aa; padding-left: 10px; }
+
+        /* Interactive Channel Rows */
+        .channel-row {
+            display: flex;
+            border-bottom: 2px solid #ffffff;
+            cursor: pointer;
+            transition: background 0.1s;
+            padding: 10px 0;
+        }
+
+        /* Hover Movement Expression */
+        .channel-row:hover, .channel-row:focus {
+            background-color: #ff00ff;
+            color: #ffffff;
+        }
+
+        .ch-num {
+            width: 20%;
+            color: #ffffff;
+            padding-left: 10px;
+        }
+
+        .ch-program {
+            width: 80%;
+            display: flex;
+        }
+
+        .slot {
+            width: 50%;
+            padding-left: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Retro Scrollbar styling */
+        .guide-grid::-webkit-scrollbar { width: 12px; }
+        .guide-grid::-webkit-scrollbar-track { background: #0000aa; }
+        .guide-grid::-webkit-scrollbar-thumb { background: #ffffff; border: 2px solid #0000aa; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Section: Dynamic Info & Preview Screen -->
+    <div class="top-deck">
+        <div class="system-info">
+            <h1>PREVUE CHANNEL</h1>
+            <div>SELECT A CHANNEL BELOW FOR A LIVE SNAPSHOT</div>
+            <br>
+            <div class="clock" id="liveClock">12:00:00 AM</div>
+        </div>
+        <div class="preview-window">
+            <!-- This video updates live based on what row is hovered -->
+            <video id="tvPreview" autoplay muted loop src="https://mixkit.co"></video>
+        </div>
+    </div>
+
+    <!-- Bottom Section: The Channel Guide -->
+    <div class="guide-grid">
+        <div class="grid-header">
+            <div class="channel-col">CH</div>
+            <div class="time-col">12:00 AM</div>
+            <div class="time-col">12:30 AM</div>
+        </div>
+
+        <!-- Channel 02: Caligari -->
+        <div class="channel-row" data-video="https://archive.org">
+            <div class="ch-num">02 DR-C</div>
+            <div class="ch-program">
+                <div class="slot">DR. CALIGARI (1920)</div>
+                <div class="slot">HORROR MASTERPIECE</div>
+            </div>
+        </div>
+
+        <!-- Channel 04: Nosferatu -->
+        <div class="channel-row" data-video="https://archive.org">
+            <div class="ch-num =">04 VAMP</div>
+            <div class="ch-program">
+                <div class="slot">NOSFERATU (1922)</div>
+                <div class="slot">CREEPY SHADOWS</div>
+            </div>
+        </div>
+
+        <!-- Channel 07: Metropolis -->
+        <div class="channel-row" data-video="https://archive.org">
+            <div class="ch-num">07 SCI-FI</div>
+            <div class="ch-program">
+                <div class="slot">METROPOLIS (1927)</div>
+                <div class="slot">ROBOT REVOLUTION</div>
+            </div>
+        </div>
+
+        <!-- Channel 09: Dark City -->
+        <div class="channel-row" data-video="https://mixkit.co">
+            <div class="ch-num">09 NEO</div>
+            <div class="ch-program">
+                <div class="slot">DARK CITY (1998)</div>
+                <div class="slot">THE CITY SHIFTS</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Live Preview interactive switching logic
+        const rows = document.querySelectorAll('.channel-row');
+        const videoPlayer = document.getElementById('tvPreview');
+
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                const videoUrl = row.getAttribute('data-video');
+                videoPlayer.src = videoUrl;
+                videoPlayer.play();
+            });
+        });
+
+        // 90s Live Digital Clock 
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
